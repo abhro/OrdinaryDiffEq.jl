@@ -87,22 +87,10 @@ atol = 1.0e-3
 @test isapprox(ref_op(tv, Val{1}), sol_op(tv, Val{1}); rtol, atol)
 
 # derivative, scalar index
-@test isapprox(
-    ref_ip(t, Val{1}; idxs),
-    sol_ip(t, Val{1}; idxs); rtol, atol
-)
-@test isapprox(
-    ref_ip(tv, Val{1}; idxs),
-    sol_ip(tv, Val{1}; idxs); rtol, atol
-)
-@test isapprox(
-    ref_op(t, Val{1}; idxs),
-    sol_op(t, Val{1}; idxs); rtol, atol
-)
-@test isapprox(
-    ref_op(tv, Val{1}; idxs),
-    sol_op(tv, Val{1}; idxs); rtol, atol
-)
+@test isapprox(ref_ip(t, Val{1}; idxs), sol_ip(t, Val{1}; idxs); rtol, atol)
+@test isapprox(ref_ip(tv, Val{1}; idxs), sol_ip(tv, Val{1}; idxs); rtol, atol)
+@test isapprox(ref_op(t, Val{1}; idxs), sol_op(t, Val{1}; idxs); rtol, atol)
+@test isapprox(ref_op(tv, Val{1}; idxs), sol_op(tv, Val{1}; idxs); rtol, atol)
 
 # derivative, vector index
 @test isapprox(
