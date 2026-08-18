@@ -63,8 +63,8 @@ end
     atol = 1.0e-1, rtol = 1.0e-1
 )
 @test isapprox(
-    exp.(p), g_helper(p; alg = Rodas4(linsolve = KrylovJL_GMRES())); atol = 1.0e-1,
-    rtol = 1.0e-1
+    exp.(p), g_helper(p; alg = Rodas4(linsolve = KrylovJL_GMRES()));
+    atol = 1.0e-1, rtol = 1.0e-1
 )
 
 @test isapprox(
@@ -76,8 +76,8 @@ end
     atol = 1.0e-1, rtol = 1.0e-1
 )
 @test isapprox(
-    exp.(p), g_helper(p; alg = Rodas5(linsolve = KrylovJL_GMRES())); atol = 1.0e-1,
-    rtol = 1.0e-1
+    exp.(p), g_helper(p; alg = Rodas5(linsolve = KrylovJL_GMRES()));
+    atol = 1.0e-1, rtol = 1.0e-1
 )
 
 @test isapprox(
@@ -102,8 +102,8 @@ end
     atol = 1.0e-1, rtol = 1.0e-1
 )
 @test isapprox(
-    exp.(p), g_helper(p; alg = TRBDF2(linsolve = KrylovJL_GMRES())); atol = 1.0e-1,
-    rtol = 1.0e-1
+    exp.(p), g_helper(p; alg = TRBDF2(linsolve = KrylovJL_GMRES()));
+    atol = 1.0e-1, rtol = 1.0e-1
 )
 
 @test isapprox(
@@ -173,8 +173,8 @@ end
     atol = 1.0e-1, rtol = 1.0e-1
 )
 @test isapprox(
-    exp.(p), g_helper(p; alg = Rodas4(linsolve = KrylovJL_GMRES())); atol = 1.0e-1,
-    rtol = 1.0e-1
+    exp.(p), g_helper(p; alg = Rodas4(linsolve = KrylovJL_GMRES()));
+    atol = 1.0e-1, rtol = 1.0e-1
 )
 
 @test isapprox(
@@ -186,8 +186,8 @@ end
     atol = 1.0e-1, rtol = 1.0e-1
 )
 @test isapprox(
-    exp.(p), g_helper(p; alg = Rodas5(linsolve = KrylovJL_GMRES())); atol = 1.0e-1,
-    rtol = 1.0e-1
+    exp.(p), g_helper(p; alg = Rodas5(linsolve = KrylovJL_GMRES()));
+    atol = 1.0e-1, rtol = 1.0e-1
 )
 
 @test isapprox(
@@ -212,8 +212,8 @@ end
     atol = 1.0e-1, rtol = 1.0e-1
 )
 @test isapprox(
-    exp.(p), g_helper(p; alg = TRBDF2(linsolve = KrylovJL_GMRES())); atol = 1.0e-1,
-    rtol = 1.0e-1
+    exp.(p), g_helper(p; alg = TRBDF2(linsolve = KrylovJL_GMRES()));
+    atol = 1.0e-1, rtol = 1.0e-1
 )
 
 @test isapprox(

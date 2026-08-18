@@ -93,9 +93,10 @@ for (i, prob) in enumerate(probArr)
     sol = solve(
         prob,
         AutoVern9(
-            KenCarp3(autodiff = AutoFiniteDiff()); maxstiffstep = 4,
-            maxnonstiffstep = 1
-        ), maxiters = 1000
+            KenCarp3(autodiff = AutoFiniteDiff());
+            maxstiffstep = 4, maxnonstiffstep = 1
+        ),
+        maxiters = 1000
     )
     @test length(sol.t) < 570
     @test SciMLBase.successful_retcode(sol)
