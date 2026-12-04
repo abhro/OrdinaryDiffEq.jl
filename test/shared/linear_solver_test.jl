@@ -31,9 +31,8 @@ odef = ODEFunction(foop; jac, jac_prototype = jac(u0, p, 0.0), paramjac)
 
 function g_helper(p; alg = Rosenbrock23(linsolve = LUFactorization()))
     prob = ODEProblem(odef, u0, tspan, p)
-    soln = Array(solve(prob, alg; prob.u0, prob.p, abstol = 1.0e-4, reltol = 1.0e-4))[
-        :, end,
-    ]
+    soln = solve(prob, alg; prob.u0, prob.p, abstol = 1.0e-4, reltol = 1.0e-4)
+    soln = Array(soln)[:, end]
     return soln
 end
 function g(p; kwargs...)
@@ -134,16 +133,12 @@ n = 2
 p = collect(1.0:n)
 u0 = ones(n)
 tspan = [0.0, 1]
-odef = ODEFunction{true}(
-    fiip; jac, jac_prototype = jac(u0, p, 0.0),
-    paramjac
-)
+odef = ODEFunction{true}(fiip; jac, jac_prototype = jac(u0, p, 0.0), paramjac)
 
 function g_helper(p; alg = Rosenbrock23(linsolve = LUFactorization()))
     prob = ODEProblem(odef, u0, tspan, p)
-    soln = Array(solve(prob, alg; prob.u0, prob.p, abstol = 1.0e-4, reltol = 1.0e-4))[
-        :, end,
-    ]
+    soln = solve(prob, alg; prob.u0, prob.p, abstol = 1.0e-4, reltol = 1.0e-4)
+    soln = Array(soln)[:, end]
     return soln
 end
 function g(p; kwargs...)

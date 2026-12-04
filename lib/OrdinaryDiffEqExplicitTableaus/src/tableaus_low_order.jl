@@ -13,11 +13,8 @@ function Heun(::Type{T} = Float64, ::Type{T_time} = T) where {T, T_time}
     α = map(T, α)
     c = map(T_time, c)
     αEEst = map(T, αEEst)
-    return (
-        DiffEqBase.ExplicitRKTableau(
-            A, c, α, 2; αEEst, adaptiveorder = 1,
-            stability_size = 2.0
-        )
+    return DiffEqBase.ExplicitRKTableau(
+        A, c, α, 2; αEEst, adaptiveorder = 1, stability_size = 2.0
     )
 end
 

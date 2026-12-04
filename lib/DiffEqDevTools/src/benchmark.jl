@@ -210,15 +210,13 @@ function SciMLBenchmarkTools.WorkPrecision(
             if dts === nothing
                 sol = solve(
                     _prob, alg; kwargs..., abstol = abstols[i],
-                    reltol = reltols[i], timeseries_errors,
-                    dense_errors
+                    reltol = reltols[i], timeseries_errors, dense_errors
                 )
             else
                 sol = solve(
                     _prob, alg; kwargs..., abstol = abstols[i],
                     reltol = reltols[i], dt = dts[i],
-                    timeseries_errors,
-                    dense_errors
+                    timeseries_errors, dense_errors
                 )
             end
 
@@ -356,15 +354,13 @@ function SciMLBenchmarkTools.WorkPrecision(
             if dts === nothing
                 sol = solve(
                     _prob, alg; kwargs..., abstol = abstols[i],
-                    reltol = reltols[i], timeseries_errors,
-                    dense_errors
+                    reltol = reltols[i], timeseries_errors, dense_errors
                 )
             else
                 sol = solve(
                     _prob, alg; kwargs..., abstol = abstols[i],
                     reltol = reltols[i], dt = dts[i],
-                    timeseries_errors,
-                    dense_errors
+                    timeseries_errors, dense_errors
                 )
             end
 
@@ -524,8 +520,7 @@ function _calculate_error!(
             _prob, setups[k][:alg];
             kwargs..., filtered_setup..., abstol = _abstols[j],
             reltol = _reltols[j], _dt_kwargs(setups[k], _dts, j)...,
-            timeseries_errors,
-            dense_errors
+            timeseries_errors, dense_errors
         )
         SciMLBase.has_analytic(prob.f) ? err_sol = sol : err_sol = appxtrue(sol, true_sol)
         tmp_solutions[i, j, k] = err_sol
@@ -582,12 +577,11 @@ function SciMLBenchmarkTools.WorkPrecisionSet(
     solutions = [
         [
             SciMLBase.calculate_ensemble_errors(
-                sim;
-                weak_timeseries_errors,
-                weak_dense_errors
+                sim; weak_timeseries_errors, weak_dense_errors
             )
                 for sim in sol_k
-        ] for sol_k in _solutions_k
+        ]
+            for sol_k in _solutions_k
     ]
     if error_estimate ∈ WEAK_ERRORS
         errors = [[solutions[j][i].weak_errors for i in 1:M] for j in 1:N]
@@ -853,12 +847,8 @@ function SciMLBenchmarkTools.WorkPrecisionSet(
 
         wps[i] = WorkPrecision(
             prob, setups[i][:alg], _abstols, _reltols, _dts;
-            appxsol,
-            error_estimate,
-            error_estimates = active,
-            timeout,
-            timeseries_errors,
-            dense_errors,
+            appxsol, error_estimate, error_estimates = active, timeout,
+            timeseries_errors, dense_errors,
             tags = _setup_tags(setups[i]),
             auto_tags = get(setups[i], :auto_tags, true),
             name = names[i], kwargs..., filtered_setup...

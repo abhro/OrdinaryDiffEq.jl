@@ -328,10 +328,7 @@ SOLVERS_FOR_AD = (
 )
 
 @testset "$alg can handle ForwardDiff.Dual in u0 with rtol=$rtol when iip=$iip" for (alg, rtol) in SOLVERS_FOR_AD,
-        iip in (
-            true,
-            false,
-        )
+        iip in (true, false)
 
     if iip
         f = (du, u, p, t) -> du .= -0.5 * u
@@ -341,21 +338,14 @@ SOLVERS_FOR_AD = (
 
     g = u0 -> begin
         tspan = (0.0, 1.0)
-        prob = ODEProblem(
-            f,
-            u0,
-            tspan
-        )
+        prob = ODEProblem(f, u0, tspan)
         solve(prob, alg(), abstol = 1.0e-14, reltol = 1.0e-14)(last(tspan))[1]
     end
     @test DI.gradient(g, AutoForwardDiff(), [10.0])[1] ≈ exp(-0.5) rtol = rtol
 end
 
 @testset "$alg can handle ForwardDiff.Dual in t0 with rtol=$rtol when iip=$iip" for (alg, rtol) in SOLVERS_FOR_AD,
-        iip in (
-            true,
-            false,
-        )
+        iip in (true, false)
 
     if iip
         f = (du, u, p, t) -> du .= -0.5 * u
@@ -367,11 +357,7 @@ end
     g = t0 -> begin
         tspan = (t0, 1.0)
         u0 = typeof(t0)[_u0]
-        prob = ODEProblem(
-            f,
-            u0,
-            tspan
-        )
+        prob = ODEProblem(f, u0, tspan)
         solve(prob, alg(), abstol = 1.0e-14, reltol = 1.0e-14)(last(tspan))[1]
     end
     @test DI.derivative(g, AutoForwardDiff(), 0.0) ≈ _u0 / 2 * exp(-0.5) rtol = rtol
