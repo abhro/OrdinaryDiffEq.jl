@@ -33,9 +33,7 @@ remake(prob, u0 = [1.0; 0.0; 0.0])
 u0_32 = Float32[1.0; 0.0; 0.0]
 @inferred SciMLBase.wrapfun_iip(prob.f, (u0_32, u0_32, Float32[], tspan[1]))
 @test_broken @inferred(
-    ODEFunction{
-        isinplace(prob), SciMLBase.FunctionWrapperSpecialize,
-    }(prob.f)
+    ODEFunction{isinplace(prob), SciMLBase.FunctionWrapperSpecialize}(prob.f)
 ) ==
     ODEFunction{isinplace(prob), SciMLBase.FunctionWrapperSpecialize}(prob.f)
 @inferred remake(prob, u0 = [1.0; 0.0; 0.0])
@@ -86,15 +84,11 @@ end
 @inferred solve_ode(f, (a = 1, b = 1), EnsembleSerial(), save_idxs = 1)
 @inferred solve_ode(f, (a = 1, b = 1), EnsembleThreads(), save_idxs = 1)
 @test_broken @inferred(
-    solve_ode(
-        f, (a = 1, b = 1), EnsembleDistributed(), save_idxs = 1
-    )
+    solve_ode(f, (a = 1, b = 1), EnsembleDistributed(), save_idxs = 1)
 ) ==
     solve_ode(f, (a = 1, b = 1), EnsembleDistributed(), save_idxs = 1)
 @test_broken @inferred(
-    solve_ode(
-        f, (a = 1, b = 1), EnsembleSplitThreads(), save_idxs = 1
-    )
+    solve_ode(f, (a = 1, b = 1), EnsembleSplitThreads(), save_idxs = 1)
 ) ==
     solve_ode(f, (a = 1, b = 1), EnsembleSplitThreads(), save_idxs = 1)
 

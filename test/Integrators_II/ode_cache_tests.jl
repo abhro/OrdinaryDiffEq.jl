@@ -74,10 +74,7 @@ sol = solve(prob, KenCarp4(); callback, dt = 1 / 2)
 @test length(sol.u[end]) > 1
 sol = solve(prob, TRBDF2(); callback, dt = 1 / 2)
 @test length(sol.u[end]) > 1
-sol = solve(
-    prob, TRBDF2(linsolve = LinearSolve.KrylovJL_GMRES());
-    callback
-)
+sol = solve(prob, TRBDF2(linsolve = LinearSolve.KrylovJL_GMRES()); callback)
 @test length(sol.u[end]) > 1
 sol = solve(
     prob, TRBDF2(nlsolve = NonlinearSolveAlg(NewtonRaphson()));
@@ -175,8 +172,7 @@ affect!_adapt = function (integrator)
     return nothing
 end
 callback_adapt = DiscreteCallback(
-    condition_adapt, affect!_adapt,
-    save_positions = (false, false)
+    condition_adapt, affect!_adapt, save_positions = (false, false)
 )
 
 for alg in CACHE_TEST_ALGS
