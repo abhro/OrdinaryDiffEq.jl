@@ -28,11 +28,9 @@ function DormandPrince(::Type{T} = Float64, ::Type{T_time} = T) where {T, T_time
     α = map(T, α)
     αEEst = map(T, αEEst)
     c = map(T_time, c)
-    return (
-        DiffEqBase.ExplicitRKTableau(
-            A, c, α, 5; αEEst, adaptiveorder = 4,
-            fsal = true, stability_size = 3.3066
-        )
+    return DiffEqBase.ExplicitRKTableau(
+        A, c, α, 5; αEEst, adaptiveorder = 4,
+        fsal = true, stability_size = 3.3066
     )
 end
 
@@ -55,11 +53,9 @@ function RKF5(::Type{T} = Float64, ::Type{T_time} = T) where {T, T_time}
     α = map(T, α)
     c = map(T_time, c)
     αEEst = map(T, αEEst)
-    return (
-        DiffEqBase.ExplicitRKTableau(
-            A, c, α, 5; αEEst, adaptiveorder = 4,
-            stability_size = 3.6777066213218945
-        )
+    return DiffEqBase.ExplicitRKTableau(
+        A, c, α, 5; αEEst, adaptiveorder = 4,
+        stability_size = 3.6777066213218945
     )
 end
 
@@ -374,11 +370,9 @@ function PapakostasPapaGeorgiou5(::Type{T} = Float64, ::Type{T_time} = T) where 
     α = map(T, α)
     c = map(T_time, c)
     αEEst = map(T, αEEst)
-    return (
-        DiffEqBase.ExplicitRKTableau(
-            A, c, α, 5; αEEst, adaptiveorder = 4, fsal = true,
-            stability_size = 3.306567892634947
-        )
+    return DiffEqBase.ExplicitRKTableau(
+        A, c, α, 5; αEEst, adaptiveorder = 4, fsal = true,
+        stability_size = 3.306567892634947
     )
 end
 
@@ -442,11 +436,9 @@ function PapakostasPapaGeorgiou52(::Type{T} = Float64, ::Type{T_time} = T) where
     α = map(T, α)
     c = map(T_time, c)
     αEEst = map(T, αEEst)
-    return (
-        DiffEqBase.ExplicitRKTableau(
-            A, c, α, 5; αEEst, adaptiveorder = 4, fsal = true,
-            stability_size = 3.4272251630453394
-        )
+    return DiffEqBase.ExplicitRKTableau(
+        A, c, α, 5; αEEst, adaptiveorder = 4, fsal = true,
+        stability_size = 3.4272251630453394
     )
 end
 
@@ -596,11 +588,9 @@ function Tsitouras5(::Type{T} = Float64, ::Type{T_time} = T) where {T, T_time}
     α = map(T, α)
     c = map(T_time, c)
     αEEst = map(T, αEEst)
-    return (
-        DiffEqBase.ExplicitRKTableau(
-            A, c, α, 5; αEEst, adaptiveorder = 4, fsal = true,
-            stability_size = 3.5068469938049547
-        )
+    return DiffEqBase.ExplicitRKTableau(
+        A, c, α, 5; αEEst, adaptiveorder = 4, fsal = true,
+        stability_size = 3.5068469938049547
     )
 end
 
@@ -673,11 +663,8 @@ function BogakiShampine5(::Type{T} = Float64, ::Type{T_time} = T) where {T, T_ti
     αEEst2[6] = 2272 // 6561
     αEEst2[7] = 79937 // 1113912
     αEEst2[8] = 3293 // 556956
-    return (
-        DiffEqBase.ExplicitRKTableau(
-            A, c, α, 5; αEEst, adaptiveorder = 4,
-            stability_size = 3.9879271987261333
-        )
+    return DiffEqBase.ExplicitRKTableau(
+        A, c, α, 5; αEEst, adaptiveorder = 4, stability_size = 3.9879271987261333
     )
 end
 
@@ -737,11 +724,8 @@ function SharpSmart5(::Type{T} = Float64, ::Type{T_time} = T) where {T, T_time}
     α = map(T, α)
     c = map(T_time, c)
     αEEst = map(T, αEEst)
-    return (
-        DiffEqBase.ExplicitRKTableau(
-            A, c, α, 5; αEEst, adaptiveorder = 4,
-            stability_size = 3.9156746135081772
-        )
+    return DiffEqBase.ExplicitRKTableau(
+        A, c, α, 5; αEEst, adaptiveorder = 4, stability_size = 3.9156746135081772
     )
 end
 
@@ -764,11 +748,8 @@ function BogakiShampine3(::Type{T} = Float64, ::Type{T_time} = T) where {T, T_ti
     α = map(T, α)
     c = map(T_time, c)
     αEEst = map(T, αEEst)
-    return (
-        DiffEqBase.ExplicitRKTableau(
-            A, c, α, 3; αEEst, adaptiveorder = 2,
-            stability_size = 2.5127453266183286
-        )
+    return DiffEqBase.ExplicitRKTableau(
+        A, c, α, 3; αEEst, adaptiveorder = 2, stability_size = 2.5127453266183286
     )
 end
 
@@ -793,11 +774,8 @@ function CashKarp(::Type{T} = Float64, ::Type{T_time} = T) where {T, T_time}
     α = map(T, α)
     c = map(T_time, c)
     αEEst = map(T, αEEst)
-    return (
-        DiffEqBase.ExplicitRKTableau(
-            A, c, α, 5; αEEst, adaptiveorder = 4,
-            stability_size = 3.7343596072347225
-        )
+    return DiffEqBase.ExplicitRKTableau(
+        A, c, α, 5; αEEst, adaptiveorder = 4, stability_size = 3.7343596072347225
     )
 end
 
@@ -819,11 +797,8 @@ function RKF4(::Type{T} = Float64, ::Type{T_time} = T) where {T, T_time}
     α = map(T, α)
     c = map(T_time, c)
     αEEst = map(T, αEEst)
-    return (
-        DiffEqBase.ExplicitRKTableau(
-            A, c, α, 4; αEEst, adaptiveorder = 3,
-            stability_size = 4.109222736949077
-        )
+    return DiffEqBase.ExplicitRKTableau(
+        A, c, α, 4; αEEst, adaptiveorder = 3, stability_size = 4.109222736949077
     )
 end
 
