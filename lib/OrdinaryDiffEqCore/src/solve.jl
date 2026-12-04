@@ -709,8 +709,7 @@ Base.@constprop :aggressive function _ode_init(
     tstops_internal = initialize_tstops(tType, tstops, d_discontinuities, tspan)
     saveat_internal = initialize_saveat(tType, saveat, tspan)
     d_discontinuities_internal = initialize_d_discontinuities(
-        tType, d_discontinuities,
-        tspan
+        tType, d_discontinuities, tspan
     )
 
     callbacks_internal = callback isa CallbackSet ? callback : CallbackSet(callback)
@@ -733,8 +732,7 @@ Base.@constprop :aggressive function _ode_init(
     end
 
     ### Algorithm-specific defaults ###
-    save_idxs,
-        saved_subsystem = SciMLBase.get_save_idxs_and_saved_subsystem(
+    save_idxs, saved_subsystem = SciMLBase.get_save_idxs_and_saved_subsystem(
         prob, save_idxs
     )
 
